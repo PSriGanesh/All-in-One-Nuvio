@@ -6675,7 +6675,7 @@ var CryptoJS = (function () {
   var CHANNEL = 'IndiaA';
   var CLIENT = '1';
   var LANG = 'en-US';
-  var REQUEST_TIMEOUT_MS = 7500;
+  var REQUEST_TIMEOUT_MS = 9500;
 
   var API_HEADERS = {
     'User-Agent': 'okhttp/4.9.3',
@@ -6749,7 +6749,7 @@ var CryptoJS = (function () {
 
   function request(url, options, retriesLeft) {
     options = options || {};
-    var attempts = retriesLeft !== undefined ? retriesLeft : 1;
+    var attempts = retriesLeft !== undefined ? retriesLeft : 2;
     var headers = Object.assign({}, API_HEADERS, options.headers || {});
     return fetchWithTimeout(url, {
       method: options.method || 'GET',
@@ -6842,12 +6842,14 @@ var CryptoJS = (function () {
     var primaryUrl = TMDB_BASE_URL + tmdbPath + sep + 'api_key=' + TMDB_API_KEY + '&language=en-US';
     var hdrs = { 'User-Agent': PLAYBACK_HEADERS['User-Agent'], 'Accept': 'application/json' };
     function fetchOne(u) {
-      return fetchWithTimeout(u, { headers: hdrs }, 6500).then(function (r) {
+      return fetchWithTimeout(u, { headers: hdrs }, 8500).then(function (r) {
         if (!r || !r.ok) throw new Error('HTTP ' + (r ? r.status : 0));
         return r.json();
       });
     }
-    return raceSuccess([fetchOne(mirrorUrl), fetchOne(primaryUrl)]);
+    return raceSuccess([fetchOne(mirrorUrl), fetchOne(primaryUrl)]).catch(function () {
+      return raceSuccess([fetchOne(mirrorUrl), fetchOne(primaryUrl)]);
+    });
   }
 
   function resolveCastleTmdb(tmdbId, isTv, tType) {

@@ -712,7 +712,7 @@ async function searchAndResolveOtt(ott, meta, isMovie, season, episode, cookie) 
                 'Referer': streamReferer,
                 'Cookie': activeCookie
             }
-        });
+        }, 8500);
         if (plRes.ok) {
             var plText = await plRes.text();
             if (plText && plText.indexOf('#EXTM3U') >= 0) {

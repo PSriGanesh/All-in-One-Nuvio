@@ -1638,11 +1638,11 @@
     if (isMovie) {
       quickResourcePromise = movieBoxRequest(
         'GET',
-        '/wefeed-mobile-bff/subject-api/resource?subjectId=' + encodeURIComponent(sid) + '&page=1&perPage=10'
+        '/wefeed-mobile-bff/subject-api/resource?subjectId=' + encodeURIComponent(sid) + '&page=1&perPage=25'
       ).then(function (r) { return (r && r.data && r.data.list) || []; }).catch(function () { return []; });
     } else {
-      // Query base tier [0] (+ [480] only on top priority dubs) to expose open-CDN [Direct] MP4s without saturating OkHttp
-      var tvQuickRes = isTopDub ? [0, 480] : [0];
+      // Query base + HD open-CDN tiers on top priority dubs so headerless [Direct] MP4s remain available alongside H5 links
+      var tvQuickRes = isTopDub ? [0, 480, 720, 1080] : [0];
       quickResourcePromise = Promise.all(
         tvQuickRes.map(function (resVal) {
           return movieBoxRequest('GET', buildResourceV2Path(sid, season, episode, resVal))
@@ -1810,6 +1810,7 @@
             _sizeBytes: entry.sizeBytes,
             _langPriority: dubItem.langPriority || 20,
             _isDirect: entry.format !== 'DASH',
+            _isOpenDirect: isOpenDirect,
             _isPreview: entry.isPreview
           });
         });
@@ -1920,6 +1921,7 @@
               if (a._resNum !== b._resNum) return b._resNum - a._resNum;
               if (a._isDirect !== b._isDirect) return a._isDirect ? -1 : 1;
               if ((a._langPriority || 0) !== (b._langPriority || 0)) return (b._langPriority || 0) - (a._langPriority || 0);
+              if (a._isOpenDirect !== b._isOpenDirect) return a._isOpenDirect ? -1 : 1;
               return (b._sizeBytes || 0) - (a._sizeBytes || 0);
             });
 
@@ -1928,6 +1930,7 @@
               delete s._sizeBytes;
               delete s._langPriority;
               delete s._isDirect;
+              delete s._isOpenDirect;
               delete s._isPreview;
               return s;
             });

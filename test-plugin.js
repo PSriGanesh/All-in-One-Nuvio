@@ -18,10 +18,11 @@ const moviebox = require('./providers/moviebox.js');
 const anifam = require('./providers/anifam.js');
 const rivestream = require('./providers/rivestream.js');
 const streamrip = require('./providers/streamrip.js');
+const vidbox = require('./providers/vidbox.js');
 
 async function testAll() {
   console.log('====================================================');
-  console.log('🚀 TESTING CASTLE, NET77, BINGR, MOVIEBOX, ANIFAM, RIVESTREAM & STREAMRIP');
+  console.log('🚀 TESTING ALL 8 PROVIDERS (CASTLE, NET77, BINGR, MOVIEBOX, ANIFAM, RIVESTREAM, STREAMRIP, VIDBOX)');
   console.log('====================================================\n');
 
   // 1. Castle VIP
@@ -84,7 +85,7 @@ async function testAll() {
     console.error('❌ RiveStream error:', e.message);
   }
 
-  console.log('\n🧪 [6/6] Testing Streamrip Provider (Interstellar - 157336):');
+  console.log('\n🧪 [6/7] Testing Streamrip Provider (Interstellar - 157336):');
   try {
     const srStreams = await streamrip.getStreams('157336', 'movie');
     console.log(`✅ Streamrip returned ${srStreams ? srStreams.length : 0} streams:`);
@@ -93,6 +94,17 @@ async function testAll() {
     }
   } catch (e) {
     console.error('❌ Streamrip error:', e.message);
+  }
+
+  console.log('\n🧪 [7/7] Testing Vidbox Provider (Interstellar - 157336):');
+  try {
+    const vbStreams = await vidbox.getStreams('157336', 'movie');
+    console.log(`✅ Vidbox returned ${vbStreams ? vbStreams.length : 0} streams (subs=${vbStreams?.[0]?.subtitles?.length || 0}):`);
+    if (vbStreams && vbStreams.length > 0) {
+      vbStreams.slice(0, 3).forEach((s, i) => console.log(`   [${i + 1}] ${s.name} (${s.type}) - ${s.url.substring(0, 80)}`));
+    }
+  } catch (e) {
+    console.error('❌ Vidbox error:', e.message);
   }
 
   // 5. TV Series test (From S01E01)
@@ -110,6 +122,8 @@ async function testAll() {
     console.log(`✅ RiveStream returned ${rvFrom ? rvFrom.length : 0} streams for From S01E01`);
     const srFrom = await streamrip.getStreams('124364', 'tv', 1, 1);
     console.log(`✅ Streamrip returned ${srFrom ? srFrom.length : 0} streams for From S01E01`);
+    const vbFrom = await vidbox.getStreams('124364', 'tv', 1, 1);
+    console.log(`✅ Vidbox returned ${vbFrom ? vbFrom.length : 0} streams for From S01E01`);
     const rvUser = await rivestream.getStreams('73223', 'tv', 2, 10);
     console.log(`✅ RiveStream returned ${rvUser ? rvUser.length : 0} streams for TMDB 73223 S02E10`);
     const srUser = await streamrip.getStreams('73223', 'tv', 2, 10);
@@ -160,6 +174,11 @@ async function testAll() {
     console.log(`✅ Streamrip Anime S01E01 returned ${srAnime ? srAnime.length : 0} streams`);
     if (srAnime && srAnime.length > 0) {
       console.log(`   Sample: ${srAnime[0].name} (${srAnime[0].quality}) - ${srAnime[0].url.substring(0, 80)}`);
+    }
+    const vbAnime = await vidbox.getStreams('37854', 'tv', 1, 1);
+    console.log(`✅ Vidbox Anime S01E01 returned ${vbAnime ? vbAnime.length : 0} streams`);
+    if (vbAnime && vbAnime.length > 0) {
+      console.log(`   Sample: ${vbAnime[0].name} (${vbAnime[0].quality}) - ${vbAnime[0].url.substring(0, 80)}`);
     }
   } catch (e) {
     console.error('❌ Anime test error:', e.message);

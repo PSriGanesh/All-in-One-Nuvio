@@ -395,7 +395,7 @@ async function probeTargetPlayable(target, isMp4Hint) {
             return true;
         }
 
-        var mRes = await fetchWithTimeout(target.url, { method: 'GET', headers: hdrs }, 4800);
+        var mRes = await fetchWithTimeout(target.url, { method: 'GET', headers: hdrs }, 6000);
         if (!mRes || !mRes.ok) return false;
         var mTxt = await mRes.text();
         if (!mTxt || mTxt.indexOf('#EXTM3U') === -1) return false;
@@ -420,7 +420,7 @@ async function probeTargetPlayable(target, isMp4Hint) {
         }
 
         if (firstChildPlaylist) {
-            var cRes = await fetchWithTimeout(firstChildPlaylist, { method: 'GET', headers: hdrs }, 4500);
+            var cRes = await fetchWithTimeout(firstChildPlaylist, { method: 'GET', headers: hdrs }, 5200);
             if (!cRes || !cRes.ok) return false;
             var cTxt = await cRes.text();
             if (!cTxt || cTxt.indexOf('#EXTM3U') === -1) return false;
@@ -440,7 +440,7 @@ async function probeTargetPlayable(target, isMp4Hint) {
             var sRes = await fetchWithTimeout(firstSegUrl, {
                 method: 'GET',
                 headers: Object.assign({ 'Range': 'bytes=0-127' }, hdrs)
-            }, 4500);
+            }, 5200);
             if (!sRes || (!sRes.ok && sRes.status !== 206)) return false;
             var ab = await sRes.arrayBuffer();
             if (!ab || ab.byteLength < 8) return false;
@@ -468,13 +468,6 @@ async function resolveAndValidateStream(candidate) {
         return { item: candidate, target: specs.primary };
     }
     if (specs.fallback && await probeTargetPlayable(specs.fallback, isMp4Hint)) {
-        return { item: candidate, target: specs.fallback };
-    }
-    if (/\.(?:m3u8|mp4)(?:[?#]|$)/i.test(specs.primary.url) ||
-        /(?:corsflix\.net\/m3u8|\/master\.m3u8|\/index\.m3u8)/i.test(specs.primary.url)) {
-        return { item: candidate, target: specs.primary };
-    }
-    if (specs.fallback && /\.(?:m3u8|mp4)(?:[?#]|$)/i.test(specs.fallback.url)) {
         return { item: candidate, target: specs.fallback };
     }
     return null;

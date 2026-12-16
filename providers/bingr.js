@@ -374,16 +374,22 @@ async function queryPunkflix(tmdbId, mediaType, season, episode, meta, timeoutMs
             // Remux / direct file stream
             if (data.stream && (data.stream.remux || data.stream.original)) {
                 const fileUrl = data.stream.remux || data.stream.original;
+                const fileExt = /\.mp4(?:$|\?)/i.test(fileUrl) ? 'mp4' : 'mkv';
                 streams.push({
                     name: 'Bingr | Cinezo - Direct • ' + langInfo.name + ' ' + tagString + ' (' + qualityLabel + ')',
                     title: titlePrefix + ' ' + tagString + ' - Cinezo Direct [' + qualityLabel + ']',
                     url: fileUrl,
+                    download: true,
+                    downloadUrl: fileUrl,
                     quality: qualityLabel,
                     size: isMovie ? '2.2 GB' : '850 MB',
-                    type: 'mp4',
-                    format: 'mp4',
+                    type: fileExt,
+                    format: fileExt,
                     provider: 'bingr',
                     language: langInfo.code,
+                    behaviorHints: {
+                        filename: (titlePrefix + ' Bingr ' + qualityLabel + '.' + fileExt).replace(/[\\/:*?"<>|]+/g, '_')
+                    },
                     headers
                 });
             }

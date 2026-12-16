@@ -379,7 +379,7 @@ async function resolveAndValidateCard(card) {
             method: 'HEAD',
             redirect: 'manual',
             headers: { 'User-Agent': DEFAULT_UA }
-        }, 5500, 1);
+        }, 6500, 1);
 
         if (res && res.status >= 300 && res.status < 400) {
             loc = res.headers && typeof res.headers.get === 'function' ? (res.headers.get('location') || '') : '';
@@ -494,7 +494,7 @@ async function getStreams(tmdbId, mediaType, season, episode, extraArgs) {
             ? (STREAMRIP_BASE_URL + '/movie/' + cleanId)
             : (STREAMRIP_BASE_URL + '/tv/' + cleanId + '/' + s + '/' + e);
 
-        var pageRes = await fetchWithRetry(pageUrl, { headers: PAGE_HEADERS }, 8000, 1);
+        var pageRes = await fetchWithRetry(pageUrl, { headers: PAGE_HEADERS }, 10000, 2);
         if (!pageRes || !pageRes.ok) return [];
 
         var html = await pageRes.text();
