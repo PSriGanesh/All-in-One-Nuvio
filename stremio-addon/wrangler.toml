@@ -1,0 +1,7 @@
+name = "all-in-one-nuvio-addon"
+main = "src/worker.js"
+compatibility_date = "2024-11-01"
+
+[alias]
+"crypto" = "./src/shims/crypto.js"
+"crypto-js" = "./src/shims/empty.js"

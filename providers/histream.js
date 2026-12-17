@@ -301,38 +301,38 @@ async function ensureSession(forceRefresh) {
 }
 
 async function fetchHiStreamJson(path, allowRetry) {
-    var cookie = await ensureSession(false);
-    var headers = {
-        'User-Agent': DEFAULT_UA,
-        'Accept': 'application/json, text/plain, */*',
-        'Referer': HISTREAM_BASE_URL + '/'
-    };
-    if (cookie) headers['Cookie'] = cookie;
-
-    var res = await fetchWithTimeout(HISTREAM_BASE_URL + path, { headers: headers }, 8500);
-    if ((res.status === 401 || res.status === 403 || res.status === 302) && allowRetry !== false) {
-        cookie = await ensureSession(true);
+    try {
+        var cookie = await ensureSession(false);
+        var headers = {
+            'User-Agent': DEFAULT_UA,
+            'Accept': 'application/json, text/plain, */*',
+            'Referer': HISTREAM_BASE_URL + '/'
+        };
         if (cookie) headers['Cookie'] = cookie;
-        res = await fetchWithTimeout(HISTREAM_BASE_URL + path, { headers: headers }, 8500);
-    }
 
-    if (!res || !res.ok) return null;
-    var text = await res.text();
-    var trimmed = String(text || '').trim();
-    if (!trimmed || trimmed.charAt(0) === '<') {
-        if (allowRetry !== false) {
+        var res = await fetchWithTimeout(HISTREAM_BASE_URL + path, { headers: headers }, 8500);
+        if ((res.status === 401 || res.status === 403 || res.status === 302) && allowRetry !== false) {
             cookie = await ensureSession(true);
             if (cookie) headers['Cookie'] = cookie;
-            var retryRes = await fetchWithTimeout(HISTREAM_BASE_URL + path, { headers: headers }, 8500);
-            if (!retryRes || !retryRes.ok) return null;
-            trimmed = String(await retryRes.text() || '').trim();
-            if (!trimmed || trimmed.charAt(0) === '<') return null;
-        } else {
-            return null;
+            res = await fetchWithTimeout(HISTREAM_BASE_URL + path, { headers: headers }, 8500);
         }
-    }
 
-    try {
+        if (!res || !res.ok) return null;
+        var text = await res.text();
+        var trimmed = String(text || '').trim();
+        if (!trimmed || trimmed.charAt(0) === '<') {
+            if (allowRetry !== false) {
+                cookie = await ensureSession(true);
+                if (cookie) headers['Cookie'] = cookie;
+                var retryRes = await fetchWithTimeout(HISTREAM_BASE_URL + path, { headers: headers }, 8500);
+                if (!retryRes || !retryRes.ok) return null;
+                trimmed = String(await retryRes.text() || '').trim();
+                if (!trimmed || trimmed.charAt(0) === '<') return null;
+            } else {
+                return null;
+            }
+        }
+
         return JSON.parse(trimmed);
     } catch (e) {
         return null;
@@ -361,9 +361,9 @@ async function resolveMetadata(rawId, mediaType, extraArgs) {
     extraArgs = extraArgs || {};
     var strId = sanitizeInputId(rawId);
     var tmdbType = (mediaType === 'movie') ? 'movie' : 'tv';
-    var imdbId = '';
-    var title = extraArgs.title || '';
-    var originalTitle = '';
+    var imdbId = extraArgs.imdbId || extraArgs.imdb_id || '';
+    var title = extraArgs.title || extraArgs.name || '';
+    var originalTitle = extraArgs.originalTitle || extraArgs.original_title || '';
     var year = extraArgs.year ? String(extraArgs.year) : '';
     var origLang = extraArgs.originalLanguage || extraArgs.original_language || '';
 
@@ -385,7 +385,7 @@ async function resolveMetadata(rawId, mediaType, extraArgs) {
         }
     }
 
-    if (/^\d+$/.test(strId)) {
+    if (/^\d+$/.test(strId) && (!title || !imdbId || !year || !origLang)) {
         var meta = await fetchTmdbJson('/' + tmdbType + '/' + strId + '?append_to_response=external_ids');
         if (meta) {
             if (!title) title = meta.title || meta.name || meta.original_title || meta.original_name || '';

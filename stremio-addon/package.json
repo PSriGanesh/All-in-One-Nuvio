@@ -1,0 +1,15 @@
+{
+  "name": "all-in-one-nuvio-stremio-addon",
+  "version": "2.1.0",
+  "description": "Cloudflare Worker Stremio Addon for all 9 All-in-One-Nuvio providers plus HiStream Indian/Hindi catalog",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "start": "node server.js",
+    "test": "node test-worker.js"
+  },
+  "devDependencies": {
+    "wrangler": "^3.99.0"
+  }
+}

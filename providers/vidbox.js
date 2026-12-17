@@ -567,9 +567,9 @@ async function resolveMetadata(rawId, mediaType, extraArgs) {
     extraArgs = extraArgs || {};
     var strId = sanitizeInputId(rawId);
     var tmdbType = (mediaType === 'movie') ? 'movie' : 'tv';
-    var imdbId = '';
-    var title = extraArgs.title || '';
-    var year = extraArgs.year || '';
+    var imdbId = extraArgs.imdbId || extraArgs.imdb_id || '';
+    var title = extraArgs.title || extraArgs.name || '';
+    var year = extraArgs.year ? String(extraArgs.year) : '';
     var origLang = extraArgs.originalLanguage || extraArgs.original_language || '';
     var isAnime = Boolean(extraArgs.isAnime || mediaType === 'anime' || origLang === 'ja');
 
@@ -590,7 +590,7 @@ async function resolveMetadata(rawId, mediaType, extraArgs) {
         }
     }
 
-    if (/^\d+$/.test(strId)) {
+    if (/^\d+$/.test(strId) && (!title || !imdbId || !year || !origLang)) {
         var meta = await fetchTmdbJson('/' + tmdbType + '/' + strId + '?append_to_response=external_ids');
         if (meta) {
             if (!title) title = meta.title || meta.name || meta.original_title || meta.original_name || '';
@@ -936,7 +936,9 @@ async function getStreams(tmdbId, mediaType, season, episode, extraArgs) {
         }
 
         // Skip secondary slow embed wrapper if direct scrapers suffice
-        scrapers = scrapers.filter(function(sc) { return !/^em-/.test(sc); }).slice(0, 10);
+        var maxScrapers = (extraArgs.maxScrapers && extraArgs.maxScrapers > 0) ? extraArgs.maxScrapers : 10;
+        var maxCandidates = (extraArgs.maxCandidates && extraArgs.maxCandidates > 0) ? extraArgs.maxCandidates : 16;
+        scrapers = scrapers.filter(function(sc) { return !/^em-/.test(sc); }).slice(0, maxScrapers);
 
         var sourceGroups = await mapWithConcurrency(scrapers, 5, function(sc) {
             return fetchScraperSources(sc, meta, isMovie, s, e);
@@ -957,7 +959,7 @@ async function getStreams(tmdbId, mediaType, season, episode, extraArgs) {
         if (candidates.length === 0) return [];
 
         var settledAll = await Promise.all([
-            mapWithConcurrency(candidates.slice(0, 16), 5, validateSource),
+            mapWithConcurrency(candidates.slice(0, maxCandidates), 5, validateSource),
             subsPromise
         ]);
         var validatedList = settledAll[0] || [];

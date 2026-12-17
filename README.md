@@ -41,3 +41,9 @@ Run the test script with Node.js:
 ```bash
 node test-plugin.js
 ```
+
+---
+
+## 🌐 Stremio Addon (Cloudflare Workers Free Tier)
+
+Want to use all **9 providers + HiStream Indian/Bigg Boss Catalog** as Stremio Addon HTTP URLs hosted free on Cloudflare Workers (or locally via Node)? See **[stremio-addon/README.md](stremio-addon/README.md)** for the 6 Free-tier-safe addon packs and one-step deployment guide.
