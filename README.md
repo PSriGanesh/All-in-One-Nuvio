@@ -2,7 +2,7 @@
 
 Official Community Scraper & Provider Repository for **[Nuvio Mobile](https://github.com/NuvioMedia/NuvioMobile)** (Android / iOS / TV).
 
-Provides high-speed **Castle VIP** (AES-128 Decrypted), **NetMirror Net77** (Multi-OTT Adaptive HLS), **Bingr** (Multi-Source Streaming), **MovieBox** (MP4 playback/download & DASH), **AniFam** (Sub & Dub Anime HLS), **RiveStream** (Multi-Server HLS & MP4 playback/download), **Streamrip** (Direct R2 & Drive MKV/MP4 playback/download), and **Vidbox** (`vidbox.ac` Multi-Audio HLS & direct MKV/MP4 download) with full **Multi-Audio (Hindi, English, Tamil, Telugu, Japanese, etc.)** in up to 4K, 1080p, 720p, and 480p.
+Provides high-speed **Castle VIP** (AES-128 Decrypted), **NetMirror Net77** (Multi-OTT Adaptive HLS), **Bingr** (Multi-Source Streaming), **MovieBox** (MP4 playback/download & DASH), **AniFam** (Sub & Dub Anime HLS), **RiveStream** (Multi-Server HLS & MP4 playback/download), **Streamrip** (Direct R2 & Drive MKV/MP4 playback/download), **Vidbox** (`vidbox.ac` Multi-Audio HLS & direct MKV/MP4 download), and **HiStream** (`histream.lol` Direct R2 MKV/MP4 playback/download featuring Hindi, Dual-Audio & Indian shows) with full **Multi-Audio (Hindi, English, Tamil, Telugu, Japanese, etc.)** in up to 4K, 1080p, 720p, and 480p.
 
 ---
 
@@ -19,7 +19,7 @@ Provides high-speed **Castle VIP** (AES-128 Decrypted), **NetMirror Net77** (Mul
 
 ---
 
-## 📦 Included Providers (v2.0.0)
+## 📦 Included Providers (v2.1.0)
 
 | Provider | ID | Description | Audio / Quality |
 | :--- | :--- | :--- | :--- |
@@ -31,6 +31,7 @@ Provides high-speed **Castle VIP** (AES-128 Decrypted), **NetMirror Net77** (Mul
 | **🌊 RiveStream Multi** | `rivestream` | Multi-server HLS playback and MP4 playback/download with RezeSubs/provider VTTs | Multi-Audio & Subtitles (4K, 1080p, 720p) |
 | **📦 Streamrip Direct** | `streamrip` | Direct Cloudflare R2 & Drive MKV/MP4 playback and downloads for movies, series & anime | Multi-Audio (4K, 1080p, 720p, 480p) |
 | **🎥 Vidbox Multi-Source** | `vidbox` | Direct `vidbox.ac` multi-audio HLS streams and downloadable MKV/MP4 files for movies, TV shows & anime | Hindi, English, Tamil, Telugu, Multi-Audio & Subtitles |
+| **🍿 HiStream Direct & Hindi** | `histream` | Direct Cloudflare R2 MKV/MP4 playback and downloads for movies, series, anime & Indian shows (Bigg Boss) | Hindi, Dual Audio, English, Tamil, Telugu & Subtitles |
 
 ---
 
