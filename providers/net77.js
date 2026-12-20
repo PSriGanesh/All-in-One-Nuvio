@@ -20,11 +20,11 @@
 /* =========================================================================
    CONFIG BLOCK: If site changes domain, update ONLY the URLs in this block.
    ========================================================================= */
-var BASE_URL = 'https://net89.cc';
-var VERIFY_BASE = 'https://net89.cc';
+var BASE_URL = 'https://net11.cc';
+var VERIFY_BASE = 'https://net11.cc';
 var VERIFY_FALLBACK_BASES = [
-    'https://net89.cc',
-    'https://net52.cc'
+    'https://net11.cc',
+    'https://net11.cc'
 ];
 var DEFAULT_API_BASE = 'https://tv.imgcdn.kim';
 var TMDB_PROXY_URL = 'https://db.wecollege.net/3';
