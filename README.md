@@ -13,7 +13,7 @@ Provides high-speed **Castle VIP** (AES-128 Decrypted), **NetMirror Net77** (Mul
 3. Select **Add Repository** (or **Add Plugin**).
 4. Paste your GitHub Raw URL:
    ```text
-   https://raw.githubusercontent.com/flix-dlp/All-in-One-Nuvio/main/manifest.json
+   https://raw.githubusercontent.com/PSriGanesh/All-in-One-Nuvio/main/manifest.json
    ```
 5. Click **Add / Sync** and enable the providers!
 
